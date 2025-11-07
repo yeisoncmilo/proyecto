@@ -9,7 +9,7 @@ class OrdenProduccion(models.Model):
         ("finalizada", "Finalizada"),
     ]
 
-    numero = models.CharField(max_length=50, unique=True)
+    numero = models.CharField(max_length=50, unique=True, editable=False)
     cliente_nombre = models.CharField(max_length=200)
     razon_social = models.CharField(max_length=200)
     nit = models.CharField(max_length=20, blank=True)
@@ -31,6 +31,21 @@ class OrdenProduccion(models.Model):
 
     def __str__(self):
         return f"Orden #{self.numero} - {self.cliente_nombre}"
+
+    def save(self, *args, **kwargs):
+        if not self.numero:
+            # Generar número automático secuencial
+            ultima_orden = OrdenProduccion.objects.all().order_by('-id').first()
+            if ultima_orden and ultima_orden.numero.startswith('ORD-'):
+                try:
+                    ultimo_numero = int(ultima_orden.numero.split('-')[1])
+                    nuevo_numero = ultimo_numero + 1
+                except (IndexError, ValueError):
+                    nuevo_numero = 1
+            else:
+                nuevo_numero = 1
+            self.numero = f"ORD-{nuevo_numero:04d}"
+        super().save(*args, **kwargs)
 
 
 class MaterialProduccion(models.Model):

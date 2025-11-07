@@ -81,7 +81,7 @@ WSGI_APPLICATION = 'sistema.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'proyecto',
+        'NAME': 'final',
         'USER': 'root',  
         'PASSWORD': '25053614', 
         'HOST': 'localhost', 
